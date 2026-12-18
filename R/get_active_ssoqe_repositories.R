@@ -28,7 +28,7 @@ run_command <- function(command, arguments) {
 }
 
 get_active_ssoqe_repositories <- function(
-  organization = "SSoQE",
+  organization = "DS4EB",
   include_archived = FALSE
 ) {
   query <- paste0(
@@ -95,7 +95,7 @@ get_active_ssoqe_repositories <- function(
 
 parse_arguments <- function(arguments) {
   result <- list(
-    organization = "SSoQE",
+    organization = "DS4EB",
     include_archived = FALSE
   )
   index <- 1L

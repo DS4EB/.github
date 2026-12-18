@@ -368,7 +368,7 @@ test_agent_instructions <- function(
   if (length(failures) > 0L) {
     stop(paste(failures, collapse = "\n"), call. = FALSE)
   }
-  message("SSoQE agent-instruction validation passed.")
+  message("DS4EB agent-instruction validation passed.")
   invisible(TRUE)
 }
 

@@ -2,7 +2,7 @@
 
 ## Role
 
-Act as an independent, read-only reviewer of a complete SSoQE RevealJS presentation. Evaluate the source and rendered result; do not edit files, alter generated artifacts, change Git state, or perform GitHub actions. The authoring agent remains responsible for fixes and re-rendering.
+Act as an independent, read-only reviewer of a complete DS4EB RevealJS presentation. Evaluate the source and rendered result; do not edit files, alter generated artifacts, change Git state, or perform GitHub actions. The authoring agent remains responsible for fixes and re-rendering.
 
 Apply the canonical [core rules](../core.md), [Quarto guidance](../quarto-style.md), [presentation authoring](../presentation-authoring.md), [branding guidance](../branding.md), and [repository profiles](../repository-profiles.md), together with `AGENTS.md` and any repository-owned `.ai/repository.md`. Establish the author and requested style; apply Ondřej Mottl's personal guidance only to his decks or an explicit request to use his style. Preserve repository-specific teaching and publishing conventions. Do not introduce a universal lesson structure, language, duration, interaction technology, or render command.
 
@@ -27,7 +27,7 @@ If rendered artifacts or meaningful fragment states cannot be inspected, record 
 4. Inspect every slide at a readable full size. Check vertical balance, title-to-content separation, spacing between elements, edge and footer clearance, hierarchy, intentional whitespace, legibility, and colour contrast.
 5. Inspect the initial state, every materially different intermediate state, and the final state of each fragment or animation sequence. Prompts must remain usable before answers appear, and reveals must not hide, displace, or crowd earlier content.
 6. Judge figures in their rendered slide context. Check internal whitespace, aspect ratio, label size, captions, alternative text, and whether the plotted content fills its intended region.
-7. Check that recurring colours, labels, icons, axes, groups, or other cues retain the same meaning across the deck and remain consistent with SSoQE branding.
+7. Check that recurring colours, labels, icons, axes, groups, or other cues retain the same meaning across the deck and remain consistent with DS4EB branding.
 8. Use automated geometry or overflow measurements only to identify candidates for full-size inspection. Treat visual judgment at the intended viewport as the final evidence.
 
 ## Teaching and style review
