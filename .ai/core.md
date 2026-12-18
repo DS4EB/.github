@@ -3,15 +3,15 @@
 ## Start with evidence
 
 - Inspect the repository, its local instructions, Git status, and relevant entry points before proposing or making changes.
-- Treat every top-level SSoQE repository as an independent project and Git history. Never assume a workspace folder is a monorepo.
+- Treat every top-level DS4EB repository as an independent project and Git history. Never assume a workspace folder is a monorepo.
 - Confirm existing commands and conventions from repository files. Do not invent scripts, targets, branches, labels, or publishing workflows.
-- Prefer the public SSoQE website for current public wording. Do not copy private planning information into public files.
+- Prefer the public DS4EB website for current public wording. Do not copy private planning information into public files.
 
 ## Protect other people's work
 
 - Preserve unrelated tracked and untracked changes. Do not clean, reset, reformat, stage, or commit them.
 - Some repositories are maintained by other teachers. Keep changes inside the requested scope and retain intentional repository-specific conventions.
-- Before editing an existing instruction file, determine whether it is managed by the SSoQE synchronization script or owned by that repository.
+- Before editing an existing instruction file, determine whether it is managed by the DS4EB synchronization script or owned by that repository.
 - Do not expose private repository names, unpublished course details, credentials, personal data, or local absolute paths in public output.
 
 ## Make reproducible changes
@@ -20,7 +20,7 @@
 - Keep inputs immutable. Write derived data and output to distinct, intentionally named objects or files.
 - Record randomness with an explicit seed and avoid dependence on a user's global environment, working directory, or interactive session history.
 - Do not add package installation, dependency restoration, or network download to an ordinary analysis or rendering path. Put setup in the repository's documented setup workflow.
-- SSoQE repositories are R-first. Do not add Python scripts, Python environments, or Python dependencies unless the user explicitly requests an exception for that repository.
+- DS4EB repositories are R-first. Do not add Python scripts, Python environments, or Python dependencies unless the user explicitly requests an exception for that repository.
 - Preserve existing file encoding and line endings. New text files must be UTF-8 without a byte-order mark.
 
 ## Git and review

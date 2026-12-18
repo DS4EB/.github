@@ -144,7 +144,7 @@ get_adapter_markdown <- function(
 
   lines <- c(
     paste0("<!-- ", managed_marker, "; DO NOT EDIT BY HAND -->"),
-    "# SSoQE repository instructions",
+    "# DS4EB repository instructions",
     "",
     paste0(
       "Canonical revision: [",
@@ -215,7 +215,7 @@ get_adapter_markdown <- function(
       "analysis or rendering. Do not rely on interactive state."
     ),
     bullet(
-      "SSoQE repositories are R-first. Do not add Python scripts, Python ",
+      "DS4EB repositories are R-first. Do not add Python scripts, Python ",
       "environments, or Python dependencies unless the user explicitly ",
       "requests an exception for that repository."
     ),
@@ -225,9 +225,9 @@ get_adapter_markdown <- function(
       "generated HTML, Markdown, theme files, or copied publication output."
     ),
     bullet(
-      "SSoQE colors are `#F2F4F2`, `#1F2937`, `#155560`, `#509A8E`, ",
+      "DS4EB colors are `#F2F4F2`, `#1F2937`, `#155560`, `#509A8E`, ",
       "`#A1C3B3`, and `#C2A337`; fonts are Plus Jakarta Sans, Space Grotesk, ",
-      "and JetBrains Mono. `SSOQE_logo3` is the current SSoQE logo used by ",
+      "and JetBrains Mono. `SSOQE_logo3` is the current DS4EB logo used by ",
       "the website and lecture materials. Preserve its proportions, colors, ",
       "and accessible contrast."
     ),
@@ -260,7 +260,7 @@ get_adapter_files <- function(
   cursor <- normalize_text(
     paste0(
       "---\n",
-      "description: SSoQE repository and authoring instructions\n",
+      "description: DS4EB repository and authoring instructions\n",
       "alwaysApply: true\n",
       "---\n\n",
       markdown
@@ -289,7 +289,7 @@ sync_agent_instructions <- function(
   canonical_revision,
   mode,
   profile = "auto",
-  canonical_repository = "https://github.com/SSoQE/.github"
+  canonical_repository = "https://github.com/DS4EB/.github"
 ) {
   if (!mode %in% c("check", "write")) {
     stop("mode must be check or write", call. = FALSE)
@@ -374,7 +374,7 @@ parse_arguments <- function(arguments) {
     repository_paths = character(),
     canonical_revision = NULL,
     profile = "auto",
-    canonical_repository = "https://github.com/SSoQE/.github"
+    canonical_repository = "https://github.com/DS4EB/.github"
   )
   index <- 1L
   value_flags <- c(

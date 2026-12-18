@@ -1,4 +1,4 @@
-# SSoQE visual identity
+# DS4EB visual identity
 
 This document records the current visual system. It governs new or deliberately modified visual material; it is not authorization to redesign existing output.
 
@@ -27,10 +27,10 @@ This document records the current visual system. It governs new or deliberately 
 
 ## Logo
 
-- `SSOQE_logo3` is the current SSoQE logo used by the website and lecture materials.
+- `SSOQE_logo3` is the current DS4EB logo, kept from the school's former name (SSoQE). It is used by the website and lecture materials.
 - Preserve its aspect ratio, transparency, internal padding, and original colors.
 - Do not stretch, crop, recolor, trace, redraw, or substitute it without an explicit brand-change request.
-- Third-party marks are outside the SSoQE brand system. They require their own permission and attribution and must not imply endorsement.
+- Third-party marks are outside the DS4EB brand system. They require their own permission and attribution and must not imply endorsement.
 
 ## Implementations and ownership
 

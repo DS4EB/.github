@@ -1,11 +1,11 @@
 # Presentation authoring
 
-This module turns the September 2026 review of Ondřej Mottl's SSoQE and SPROuT presentations into reusable authoring guidance. Its purpose is to produce a coherent, visually inspected teaching deck that needs little routine human polishing. Follow [Quarto guidance](quarto-style.md) for implementation and rendering, [branding](branding.md) for the current SSoQE visual identity, and the [presentation reviewer](agents/presentation-reviewer.md) for independent review.
+This module turns the September 2026 review of Ondřej Mottl's SSoQE and SPROuT presentations into reusable authoring guidance. Its purpose is to produce a coherent, visually inspected teaching deck that needs little routine human polishing. Follow [Quarto guidance](quarto-style.md) for implementation and rendering, [branding](branding.md) for the current DS4EB visual identity, and the [presentation reviewer](agents/presentation-reviewer.md) for independent review.
 
 ## Applicability and authorship
 
 - Establish the author and requested style before using the personal guidance below. Apply it to Ondřej Mottl's presentations or when the user explicitly requests his style. An existing user clarification is sufficient; do not ask again.
-- Other SSoQE teachers use different approaches. Preserve their established style and stated preferences. Repository ownership, a commit by an organizer, the shared logo, and a template credit are not sufficient evidence of slide authorship.
+- Other DS4EB teachers use different approaches. Preserve their established style and stated preferences. Repository ownership, a commit by an organizer, the shared logo, and a template credit are not sufficient evidence of slide authorship.
 - Check substantive slide credits and content, and inspect source history when attribution or recent rewriting is unclear. Exclude empty template decks, copied source materials, and teaching examples belonging to other authors from the personal reference set.
 - A deck the user identifies as an unsatisfactory agent draft is a comparison, not a style authority. Prefer the user's accepted references and retained sequences; examine earlier source revisions read-only if needed. Do not switch branches or restore old files for this purpose.
 - The guidelines below concern delivery, representation, voice, and visual rhythm. They do not prescribe a dataset, method, example, language, session duration, or course sequence. Examples illustrate transferable moves and are not mandatory lesson content.
@@ -73,7 +73,7 @@ Choose the representation that lets participants recognise, inspect, compare, or
 
 ### Brand and emphasis
 
-- Preserve the current SSoQE brand and the repository's documented deviations. The personal style transfers across palettes and fonts; historical SSoQE and SPROuT typography and colours are not instructions to replace the current identity.
+- Preserve the current DS4EB brand and the repository's documented deviations. The personal style transfers across palettes and fonts; historical SSoQE and SPROuT typography and colours are not instructions to replace the current identity.
 - Use editable theme sources to identify intended typography. A fallback font, missing web font, broken image, or export clipping in an old PDF is not a style preference. Check the intended HTML view and any deliberately produced alternate format.
 - Highlight selected words or short phrases within sentences to direct attention to a relationship. Keep colour meanings stable within the explanation and pair them with words, labels, position, or other cues so colour is not the only carrier of meaning.
 - Distinguish major sections and activities using the established full-background and typography conventions. Preserve whitespace, hierarchy, and readable contrast. Large headings and saturated section slides should mark a real change in the session.
