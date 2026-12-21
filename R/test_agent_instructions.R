@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 
-# Validate the canonical agent instructions and the shared brand tokens.
+# Check the shared agent instructions and the brand tokens.
 #   Run from the repository root:
 #   Rscript R/test_agent_instructions.R [--canonical-root <path>]
 #     [--workspace-root <path>] [--check-private-names]

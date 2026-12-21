@@ -1,12 +1,13 @@
-#' Check that Markdown prose is not hard-wrapped
-#'
-#' Flags two consecutive plain-text lines (a likely hard-wrapped
-#'   paragraph) and lines indented as continuations. YAML front matter is
-#'   skipped.
-#'
-#' @param path Path to the Markdown file.
-#' @param failures Character vector of failure messages so far.
-#' @return `failures`, with a message added for each suspect line.
+#' @title Check that Markdown prose is not hard-wrapped
+#' @description
+#' Flags two consecutive plain-text lines (a likely hard-wrapped paragraph) and
+#' lines indented as continuations. Skips YAML front matter.
+#' @param path
+#' Path to the Markdown file.
+#' @param failures
+#' Character vector of failure messages so far.
+#' @return
+#' `failures`, with a message added for each suspect line.
 check_markdown_wrapping <- function(path, failures) {
   lines <- strsplit(
     gsub("\r\n?", "\n", read_text(path)),

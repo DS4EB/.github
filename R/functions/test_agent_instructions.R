@@ -1,19 +1,21 @@
-#' Validate the canonical agent instructions and brand tokens
-#'
-#' Checks that the required canonical files exist; their encoding; local
-#'   links and wrapping in Markdown; parsing and line length in R files,
-#'   including every file in `R/functions/`; the previous brand tokens in
-#'   the lecture template; and the 2027 tokens, fonts and logo assets of
-#'   the website. Optionally checks that no private repository name
-#'   appears in the canonical files, which needs the GitHub CLI.
-#'
-#' @param canonical_root Root of the canonical `.github` checkout.
-#' @param workspace_root Folder that holds the other DS4EB checkouts.
-#' @param check_private_names Whether to check for private repository
-#'   names.
-#' @return `TRUE`, invisibly, when all checks pass. Otherwise stops with
-#'   every failure message. Warns when the lecture template or the
-#'   website is not found in `workspace_root` and skips its check.
+#' @title Check the shared agent instructions and brand tokens
+#' @description
+#' Checks that the required reference files exist; their encoding; local links
+#' and wrapping in Markdown; parsing and line length in R files, including
+#' every file in `R/functions/`; the previous brand tokens in the lecture
+#' template; and the 2027 tokens, fonts and logo assets of the website.
+#' Optionally checks that no private repository name appears in the reference
+#' files, which needs the GitHub CLI.
+#' @param canonical_root
+#' Root of the `.github` checkout that holds the reference files.
+#' @param workspace_root
+#' Folder that holds the other DS4EB checkouts.
+#' @param check_private_names
+#' Logical. If `TRUE`, also check for private repository names.
+#' @return
+#' `TRUE`, invisibly, when all checks pass. Otherwise stops with every failure
+#' message. Warns when the lecture template or the website is not found in
+#' `workspace_root` and skips its check.
 test_agent_instructions <- function(
   canonical_root,
   workspace_root,
@@ -164,12 +166,16 @@ test_agent_instructions <- function(
   if (!is.na(website_style)) {
     scss <- read_text(website_style)
     scss_upper <- toupper(scss)
-    # Colours must be defined as SCSS variables (seaGreen -> $sea-green) and
-    #   each font must lead its Bootstrap font variable, so that the body font
-    #   is not satisfied by a heading fallback or #FFFFFF by any white.
+    # Colours must be defined as SCSS variables (seaGreen -> $sea-green) on
+    #   a line of their own, not commented out, and ending at the value; each
+    #   font must lead its Bootstrap font variable, so that the body font is
+    #   not satisfied by a heading fallback or #FFFFFF by any white.
     for (name in names(website_colors)) {
       variable <- tolower(gsub("([a-z])([A-Z])", "\\1-\\2", name))
-      pattern <- paste0("\\$", variable, "\\s*:\\s*", website_colors[[name]])
+      pattern <- paste0(
+        "(?m)^[ \\t]*\\$", variable, "\\s*:\\s*", website_colors[[name]],
+        "\\s*[;!]"
+      )
       if (!grepl(pattern, scss, ignore.case = TRUE, perl = TRUE)) {
         failures <- add_failure(
           failures,

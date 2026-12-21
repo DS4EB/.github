@@ -1,11 +1,12 @@
-#' Find the website style sheet in the workspace
-#'
-#' A folder counts as the website when its `_quarto.yml` declares a
-#'   website project and it holds `styles.scss`.
-#'
-#' @param workspace_root Folder that holds the DS4EB checkouts.
-#' @return Path to `styles.scss` of the first matching folder, or
-#'   `NA_character_` if there is none.
+#' @title Find the website style sheet in the workspace
+#' @description
+#' A folder counts as the website when its `_quarto.yml` declares a website
+#' project and it holds `styles.scss`.
+#' @param workspace_root
+#' Folder that holds the DS4EB checkouts.
+#' @return
+#' Path to `styles.scss` of the first matching folder, or `NA_character_` if
+#' there is none.
 find_website_style <- function(workspace_root) {
   candidates <- list.dirs(
     workspace_root,

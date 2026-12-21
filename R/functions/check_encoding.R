@@ -1,11 +1,13 @@
-#' Check that a file is UTF-8 without a byte-order mark
-#'
-#' Flags a UTF-8 byte-order mark, invalid UTF-8 and the Unicode
-#'   replacement character.
-#'
-#' @param path Path to the file.
-#' @param failures Character vector of failure messages so far.
-#' @return `failures`, with a message added for each problem found.
+#' @title Check that a file is UTF-8 without a byte-order mark
+#' @description
+#' Flags a UTF-8 byte-order mark, invalid UTF-8 and the Unicode replacement
+#' character.
+#' @param path
+#' Path to the file.
+#' @param failures
+#' Character vector of failure messages so far.
+#' @return
+#' `failures`, with a message added for each problem found.
 check_encoding <- function(path, failures) {
   size <- file.info(path)$size
   connection <- file(path, open = "rb")

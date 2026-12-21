@@ -1,11 +1,12 @@
-#' Find the lecture-template checkout in the workspace
-#'
+#' @title Find the lecture-template checkout in the workspace
+#' @description
 #' A folder counts as the lecture template when it holds
-#'   `Presentation/colors.json`, `Presentation/fonts.json` and
-#'   `R/generate_theme.R`.
-#'
-#' @param workspace_root Folder that holds the DS4EB checkouts.
-#' @return Path to the first matching folder, or `NA` if there is none.
+#' `Presentation/colors.json`, `Presentation/fonts.json` and
+#' `R/generate_theme.R`.
+#' @param workspace_root
+#' Folder that holds the DS4EB checkouts.
+#' @return
+#' Path to the first matching folder, or `NA` if there is none.
 find_lecture_template <- function(workspace_root) {
   candidates <- list.dirs(
     workspace_root,

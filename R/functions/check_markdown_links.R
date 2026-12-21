@@ -1,12 +1,13 @@
-#' Check that local Markdown links resolve
-#'
-#' Web, anchor-only and `mailto:` links are skipped; for local links the
-#'   anchor is removed and the path is resolved against the folder of
-#'   the Markdown file.
-#'
-#' @param path Path to the Markdown file.
-#' @param failures Character vector of failure messages so far.
-#' @return `failures`, with a message added for each broken link.
+#' @title Check that local Markdown links resolve
+#' @description
+#' Skips web, anchor-only and `mailto:` links. For a local link, removes the
+#' anchor and resolves the path against the folder of the Markdown file.
+#' @param path
+#' Path to the Markdown file.
+#' @param failures
+#' Character vector of failure messages so far.
+#' @return
+#' `failures`, with a message added for each broken link.
 check_markdown_links <- function(path, failures) {
   text <- read_text(path)
   locations <- gregexpr(

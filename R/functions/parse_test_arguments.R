@@ -1,13 +1,14 @@
-#' Parse the command-line arguments of the validation script
-#'
+#' @title Parse the command-line arguments of the check script
+#' @description
 #' Accepts `--canonical-root <path>`, `--workspace-root <path>` and
-#'   `--check-private-names`. By default the canonical root is the parent
-#'   of the script folder and the workspace root its parent.
-#'
-#' @param arguments Character vector of trailing command-line arguments.
-#' @param script_directory Folder of the validation script.
-#' @return A list with `canonical_root`, `workspace_root` and
-#'   `check_private_names`.
+#' `--check-private-names`. By default the `.github` root is the parent of the
+#' script folder and the workspace root its parent.
+#' @param arguments
+#' Character vector of trailing command-line arguments.
+#' @param script_directory
+#' Folder of the check script.
+#' @return
+#' A list with `canonical_root`, `workspace_root` and `check_private_names`.
 parse_test_arguments <- function(
   arguments,
   script_directory
