@@ -4,12 +4,11 @@ This document records the DS4EB visual system adopted for the 2027 school. It go
 
 ## Transition status
 
-The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coordinated change. Until that change lands, the existing implementations still carry the previous (SSoQE) tokens:
+The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Still carrying the previous (SSoQE) tokens until their part of the change lands:
 
-- the lecture template JSON (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`) and every lesson theme generated from it;
-- the website `styles.scss`, favicon and site image;
+- the lecture template JSON (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`) and every lesson theme generated from it, together with the lecture-template brand check in `R/test_agent_instructions.R`;
 - the PPTX template;
-- the brand checks in `R/test_agent_instructions.R` and the brand summary written into lesson adapters by `R/sync_agent_instructions.R`.
+- the brand summary written into lesson adapters by `R/sync_agent_instructions.R`.
 
 While a repository is not yet migrated, keep its existing tokens internally consistent and do not migrate it piecemeal. Migrate a repository only as part of the coordinated brand change or on an explicit request. The previous tokens are listed under [previous tokens](#previous-tokens-ssoqe-until-2026) for reference.
 
@@ -31,7 +30,7 @@ While a repository is not yet migrated, keep its existing tokens internally cons
 | Code background | `#EAF4F1` | Code blocks and inline code |
 | Logo tile | `#0A1316` | Near-black ground behind the logo in the hex frame |
 
-Title slides and the website hero use petrol as background with paper (`#F6F9F8`) text.
+Title slides and the website's left rail use petrol as background with paper (`#F6F9F8`) text.
 
 - Categorical data palette, in order: `#0F4C5C`, `#4FA3A0`, `#8DB36F`, `#BFA33A`.
 - Sequential data palette: `#0F4C5C`, `#2E7B80`, `#4FA3A0`, `#A9D3CC`, `#E4F2EF`.
@@ -52,7 +51,7 @@ Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, p
 
 ## Motif and emphasis
 
-- **Plot grid:** a faint square grid, as on a ggplot2 panel, is the recurring motif. On petrol title slides and the website hero it is drawn in paper at about 9% opacity; on content slides in ink at about 4–5% opacity. In figures, use a light grey panel with white grid lines. The grid must stay faint enough never to compete with real figures; leave it out wherever it would.
+- **Plot grid:** a faint square grid, as on a ggplot2 panel, is the recurring motif. On petrol title slides it is drawn in paper at about 9% opacity, on the website's left rail at about 3–4% so that it never competes with the menu; on content slides and the website's pages in ink at about 4–5% opacity. In figures, use a light grey panel with white grid lines. The grid must stay faint enough never to compete with real figures; leave it out wherever it would.
 - **Key-word emphasis:** mark key words with a thick underline in the role color (petrol for concepts, sea green for methods and tools, brass for results), with the word itself bold in ink. Do not set emphasized words on filled color blocks.
 - **Callouts:** tips on the tip background, warnings on crimson; label them in words ("Tip", "Warning") so that meaning never rests on color alone.
 
@@ -63,13 +62,31 @@ Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, p
 - **Wordmark:** `{DS4EB}` in capitals, set in the heading font; the braces and the `4` in brass, the letters in petrol on light backgrounds or paper on petrol. The full name "Data Science for Ecology and Biodiversity" may follow in the body font.
 - **Lockups:** hex mark followed by the wordmark (default), optionally with the full name below the wordmark; stacked hex, wordmark and full name for square formats.
 - Brass on paper is below 3:1; on light backgrounds the wordmark accent relies on the logotype exception, so never repeat the brass-on-paper pairing for ordinary text.
-- Exported logo assets (hex mark, favicons, lockups, hex sticker) are recorded here once they exist. Until then, keep using `SSOQE_logo3` as published.
 - Third-party marks are outside the DS4EB brand system. They require their own permission and attribution and must not imply endorsement.
+
+### Logo assets
+
+The exported assets live in the website repository's `photos/` folder, next to the unchanged `SSOQE_logo3.png`, and are published with the site under `photos/`. Use them instead of making new crops or frames. `SSOQE_logo3.png` stays in place because existing READMEs and the old-address redirect site link to it.
+
+| File | Size (px) | Use |
+| --- | ---: | --- |
+| `ds4eb_hex_1024.png` | 1024 × 1024 | Hex mark; website `image`, large uses |
+| `ds4eb_hex_512.png` | 512 × 512 | Hex mark; website left rail, slides |
+| `ds4eb_hex_180.png` | 180 × 180 | Hex mark; website top bar on small screens, touch icon, avatars |
+| `ds4eb_favicon_32.png` | 32 × 32 | Favicon (website `favicon`) |
+| `ds4eb_favicon_16.png` | 16 × 16 | Small favicon |
+| `ds4eb_lockup_light.png` | 943 × 351 | Hex mark and `{DS4EB}` in petrol, for light backgrounds |
+| `ds4eb_lockup_dark.png` | 943 × 351 | Hex mark and `{DS4EB}` in paper, for petrol or dark backgrounds |
+| `ds4eb_hex_sticker.png` | 1039 × 1200 | Hex sticker: sea-green rim, `{DS4EB}` in paper; 50.8 mm tall at 600 dpi |
+
+- All files are PNG with a transparent background outside the hex. The hex marks and favicons sit on square canvases, with the hex as tall as the canvas and centred.
+- Geometry: pointy-top hex, width to height 0.866, filled `#0A1316`; the unchanged logo at 96% of the hex width, centred. Lockups: mark width 1.9 times the wordmark size, gap 0.45 times, braces in weight 400. Sticker: inner hex inset 4.2% from the sea-green rim, logo at 68% of the sticker width with a 5% top margin, wordmark at 13% of the sticker width.
+- The assets were exported once from the full-resolution `SSOQE_logo3.png` with the playground geometry. Re-export from the original if a size is missing; never scale up a smaller export.
 
 ## Implementations and ownership
 
 - For template-derived lectures, edit `Presentation/colors.json`, `Presentation/fonts.json`, or `Presentation/custom_theme.json`, then run `R/generate_theme.R`. The generated SCSS, font include, exercise theme, and R plotting theme remain tracked products, not editable sources.
-- For the public website, `styles.scss` is the format-specific implementation of the shared tokens. Lecture layout rules do not automatically apply to it.
+- For the public website, `styles.scss` is the format-specific implementation of the shared tokens. Lecture layout rules do not automatically apply to it. The website layout is a petrol left rail (Quarto's docked sidebar) with the plot grid, the hex mark, the `{DS4EB}` wordmark and the pages as R calls such as `programme()` (every page with a `>` prompt, such as `> programme()` or `> run(2026)`; groups labelled as R comments such as `# about 2027`, with their pages indented under a guide line; the group labels are not toggles, see `_rail_labels.html`); on short windows the rail tightens so the whole menu fits, on small screens it folds into a petrol top bar, and pages outside the menu keep the rail through `sidebar: rail` in their front matter. There is no hero: page titles and section headings read as R comments (`# Welcome -----`, in IBM Plex Mono), the home page gives the key facts as one sentence, the programme is drawn as calendar blocks from its Markdown table (`About/_programme_calendar.html`), the team page shows photos in hexagons, callouts take the role colours (note petrol on mint, tip sea green on the tip background, important brass, warning crimson) and show their type in words before a custom title ("Note: …"), and the footer is a mono colophon. The layout was chosen in the website playground (option "rail that speaks R", 2026-12-18) and published on 2026-12-21. Key words are marked with the Pandoc spans `[words]{.hl}` (concepts), `[words]{.hl-method}` (methods and tools) and `[words]{.hl-result}` (results).
 - The PPTX template carries the same tokens, fonts (with fallbacks), plot-grid background and hex logo in its slide master. Its layouts keep PowerPoint's standard names (Title Slide, Title and Content, Section Header, Two Content, Title Only, Blank).
 - A repository may document an intentional deviation in `.ai/repository.md`. Undocumented drift is an error.
 - A global brand change must update this registry, every affected editable implementation, generated files, the brand checks in `R/test_agent_instructions.R`, and rendered visual checks in one coordinated change.

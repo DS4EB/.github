@@ -274,6 +274,8 @@ test_agent_instructions <- function(
     failures <- check_r_line_length(path, failures)
   }
 
+  # The lecture template keeps the previous (SSoQE) tokens until it is
+  #   migrated in the coordinated 2027 brand change; see .ai/branding.md.
   expected_colors <- c(
     white = "#F2F4F2",
     black = "#1F2937",
@@ -286,6 +288,39 @@ test_agent_instructions <- function(
     body = "Plus Jakarta Sans",
     heading = "Space Grotesk",
     monospace = "JetBrains Mono"
+  )
+
+  # The website carries the 2027 tokens and the exported logo assets.
+  website_colors <- c(
+    paper = "#F6F9F8",
+    surface = "#FFFFFF",
+    ink = "#182729",
+    muted = "#5A696A",
+    petrol = "#0F4C5C",
+    seaGreen = "#4FA3A0",
+    brass = "#BFA33A",
+    mint = "#D3E9E6",
+    link = "#1F6E7E",
+    tip = "#E4F2EF",
+    crimson = "#B3263A",
+    codeBackground = "#EAF4F1",
+    logoTile = "#0A1316"
+  )
+  website_fonts <- c(
+    body = "IBM Plex Sans",
+    heading = "IBM Plex Sans Condensed",
+    monospace = "IBM Plex Mono"
+  )
+  website_logo_assets <- c(
+    "SSOQE_logo3.png",
+    "ds4eb_hex_1024.png",
+    "ds4eb_hex_512.png",
+    "ds4eb_hex_180.png",
+    "ds4eb_favicon_32.png",
+    "ds4eb_favicon_16.png",
+    "ds4eb_lockup_light.png",
+    "ds4eb_lockup_dark.png",
+    "ds4eb_hex_sticker.png"
   )
 
   template_root <- find_lecture_template(workspace_root)
@@ -327,11 +362,29 @@ test_agent_instructions <- function(
   website_style <- find_website_style(workspace_root)
   if (!is.na(website_style)) {
     scss <- read_text(website_style)
-    for (value in c(expected_colors, expected_fonts)) {
-      if (!grepl(value, scss, fixed = TRUE)) {
+    scss_upper <- toupper(scss)
+    for (value in c(website_colors, website_fonts)) {
+      if (!grepl(toupper(value), scss_upper, fixed = TRUE)) {
         failures <- add_failure(
           failures,
           paste("Website branding token missing:", value)
+        )
+      }
+    }
+    for (value in c(expected_colors, expected_fonts)) {
+      if (grepl(toupper(value), scss_upper, fixed = TRUE)) {
+        failures <- add_failure(
+          failures,
+          paste("Website still uses a previous branding token:", value)
+        )
+      }
+    }
+    photos_directory <- file.path(dirname(website_style), "photos")
+    for (asset in website_logo_assets) {
+      if (!file.exists(file.path(photos_directory, asset))) {
+        failures <- add_failure(
+          failures,
+          paste("Website logo asset missing:", asset)
         )
       }
     }
