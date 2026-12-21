@@ -4,7 +4,7 @@ This document records the DS4EB visual system adopted for the 2027 school. It go
 
 ## Transition status
 
-The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
+The 2027 identity was chosen on 2026-12-18, approved on 2026-12-21, and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
 
 - the lecture template JSON (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`) and every lesson theme generated from it, together with the lecture-template brand check in `R/test_agent_instructions.R`;
 - the PPTX template;
@@ -13,6 +13,8 @@ The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coord
 While a repository is not yet migrated, keep its existing tokens internally consistent and do not migrate it piecemeal. Migrate a repository only as part of the coordinated brand change or on an explicit request. The previous tokens are listed under [previous tokens](#previous-tokens-ssoqe-until-2026) for reference.
 
 ## Color tokens
+
+These are the 2027 tokens. The lecture template, the PPTX template and the lesson adapters do not use them yet; see [transition status](#transition-status).
 
 | Token | Value | Default role |
 | --- | ---: | --- |
@@ -43,6 +45,8 @@ Title slides and the website's left rail use petrol as background with paper (`#
 Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, petrol on paper 9.0:1, link on paper 5.5:1, ink on code background 13.7:1, paper on petrol 9.0:1, ink on brass 6.3:1, white on crimson 6.5:1.
 
 ## Typography
+
+These are the 2027 fonts. The lecture template, the PPTX template and the lesson adapters do not use them yet; see [transition status](#transition-status).
 
 - Headings: **IBM Plex Sans Condensed**, weight 700, then IBM Plex Sans and system sans-serif fallbacks.
 - Body: **IBM Plex Sans**, weight 400 (bold 700), followed by suitable system sans-serif fallbacks.
