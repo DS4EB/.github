@@ -4,7 +4,7 @@ This document records the DS4EB visual system adopted for the 2027 school. It go
 
 ## Transition status
 
-The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Still carrying the previous (SSoQE) tokens until their part of the change lands:
+The 2027 identity was adopted on 2026-12-18 and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
 
 - the lecture template JSON (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`) and every lesson theme generated from it, together with the lecture-template brand check in `R/test_agent_instructions.R`;
 - the PPTX template;
@@ -33,6 +33,7 @@ While a repository is not yet migrated, keep its existing tokens internally cons
 Title slides and the website's left rail use petrol as background with paper (`#F6F9F8`) text.
 
 - Categorical data palette, in order: `#0F4C5C`, `#4FA3A0`, `#8DB36F`, `#BFA33A`.
+- In figures, pair the categorical colours with a second cue (shape, line type or direct labels). The four colours stay apart under simulated colour-vision deficiency, but sea green, olive and brass have almost the same lightness and merge in greyscale print.
 - Sequential data palette: `#0F4C5C`, `#2E7B80`, `#4FA3A0`, `#A9D3CC`, `#E4F2EF`.
 - Use semantic tokens rather than introducing near-duplicate colors.
 - Sea green (2.8:1 on paper) and brass (2.3:1 on paper) are never text colors on light backgrounds. Use them as fills behind ink text, underlines, rules, borders and chart marks.
@@ -81,19 +82,19 @@ The exported assets live in the website repository's `photos/` folder, next to t
 
 - All files are PNG with a transparent background outside the hex. The hex marks and favicons sit on square canvases, with the hex as tall as the canvas and centred.
 - Geometry: pointy-top hex, width to height 0.866, filled `#0A1316`; the unchanged logo at 96% of the hex width, centred. Lockups: mark width 1.9 times the wordmark size, gap 0.45 times, braces in weight 400. Sticker: inner hex inset 4.2% from the sea-green rim, logo at 68% of the sticker width with a 5% top margin, wordmark at 13% of the sticker width.
-- The assets were exported once from the full-resolution `SSOQE_logo3.png` with the playground geometry. Re-export from the original if a size is missing; never scale up a smaller export.
+- The assets were exported once from the full-resolution `SSOQE_logo3.png` with the geometry above. Re-export from the original if a size is missing; never scale up a smaller export.
 
 ## Implementations and ownership
 
 - For template-derived lectures, edit `Presentation/colors.json`, `Presentation/fonts.json`, or `Presentation/custom_theme.json`, then run `R/generate_theme.R`. The generated SCSS, font include, exercise theme, and R plotting theme remain tracked products, not editable sources.
-- For the public website, `styles.scss` is the format-specific implementation of the shared tokens. Lecture layout rules do not automatically apply to it. The website layout is a petrol left rail (Quarto's docked sidebar) with the plot grid, the hex mark, the `{DS4EB}` wordmark and the pages as R calls such as `programme()` (every page with a `>` prompt, such as `> programme()` or `> run(2026)`; groups labelled as R comments such as `# about 2027`, with their pages indented under a guide line; the group labels are not toggles, see `_rail_labels.html`); on short windows the rail tightens so the whole menu fits, on small screens it folds into a petrol top bar, and pages outside the menu keep the rail through `sidebar: rail` in their front matter. There is no hero: page titles and section headings read as R comments (`# Welcome -----`, in IBM Plex Mono), the home page gives the key facts as one sentence, the programme is drawn as calendar blocks from its Markdown table (`About/_programme_calendar.html`), the team page shows photos in hexagons, callouts take the role colours (note petrol on mint, tip sea green on the tip background, important brass, warning crimson) and show their type in words before a custom title ("Note: …"), and the footer is a mono colophon. The layout was chosen in the website playground (option "rail that speaks R", 2026-12-18) and published on 2026-12-21. Key words are marked with the Pandoc spans `[words]{.hl}` (concepts), `[words]{.hl-method}` (methods and tools) and `[words]{.hl-result}` (results).
-- The PPTX template carries the same tokens, fonts (with fallbacks), plot-grid background and hex logo in its slide master. Its layouts keep PowerPoint's standard names (Title Slide, Title and Content, Section Header, Two Content, Title Only, Blank).
+- For the public website, `styles.scss` is the format-specific implementation of the shared tokens. Lecture layout rules do not automatically apply to it. The website layout is a petrol left rail (Quarto's docked sidebar) with the plot grid, the hex mark, the `{DS4EB}` wordmark and the pages as R calls such as `programme()` (every page with a `>` prompt, such as `> programme()` or `> run(2026)`; groups labelled as R comments such as `# about 2027`, with their pages indented under a guide line; the group labels are not toggles, see `_rail_labels.html`); on short windows the rail tightens so the whole menu fits, on small screens it folds into a petrol top bar, and pages outside the menu keep the rail through `sidebar: rail` in their front matter. There is no hero: page titles and section headings read as R comments (`# Welcome -----`, in IBM Plex Mono), the home page gives the key facts as one sentence, the programme is drawn as calendar blocks from its Markdown table (`About/_programme_calendar.html`), the team page shows photos in hexagons, callouts take the role colours (note petrol on mint, tip sea green on the tip background, important brass, warning crimson) and show their type in words before a custom title ("Note: …"), and the footer is a mono colophon. Key words are marked with the Pandoc spans `[words]{.hl}` (concepts), `[words]{.hl-method}` (methods and tools) and `[words]{.hl-result}` (results).
+- The PPTX template does not exist yet (see [transition status](#transition-status)). When it is made, its slide master is to carry the same tokens, fonts (with fallbacks), plot-grid background and hex logo, and its layouts are to keep PowerPoint's standard names (Title Slide, Title and Content, Section Header, Two Content, Title Only, Blank).
 - A repository may document an intentional deviation in `.ai/repository.md`. Undocumented drift is an error.
 - A global brand change must update this registry, every affected editable implementation, generated files, the brand checks in `R/test_agent_instructions.R`, and rendered visual checks in one coordinated change.
 
 ## Previous tokens (SSoQE, until 2026)
 
-Kept for reference while implementations migrate. Do not use them for new material.
+Kept for reference while implementations migrate. Do not use them for new material, except to keep a repository that is not yet migrated consistent (see [transition status](#transition-status)).
 
 | Token | Value |
 | --- | ---: |

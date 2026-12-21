@@ -363,11 +363,39 @@ test_agent_instructions <- function(
   if (!is.na(website_style)) {
     scss <- read_text(website_style)
     scss_upper <- toupper(scss)
-    for (value in c(website_colors, website_fonts)) {
-      if (!grepl(toupper(value), scss_upper, fixed = TRUE)) {
+    # Colours must be defined as SCSS variables (seaGreen -> $sea-green) and
+    #   each font must lead its Bootstrap font variable, so that the body font
+    #   is not satisfied by a heading fallback or #FFFFFF by any white.
+    for (name in names(website_colors)) {
+      variable <- tolower(gsub("([a-z])([A-Z])", "\\1-\\2", name))
+      pattern <- paste0("\\$", variable, "\\s*:\\s*", website_colors[[name]])
+      if (!grepl(pattern, scss, ignore.case = TRUE, perl = TRUE)) {
         failures <- add_failure(
           failures,
-          paste("Website branding token missing:", value)
+          paste0(
+            "Website branding token missing: $", variable, ": ",
+            website_colors[[name]]
+          )
+        )
+      }
+    }
+    font_variables <- c(
+      body = "font-family-sans-serif",
+      heading = "headings-font-family",
+      monospace = "font-family-monospace"
+    )
+    for (role in names(website_fonts)) {
+      pattern <- paste0(
+        "\\$", font_variables[[role]], "\\s*:\\s*\"", website_fonts[[role]],
+        "\""
+      )
+      if (!grepl(pattern, scss, perl = TRUE)) {
+        failures <- add_failure(
+          failures,
+          paste0(
+            "Website branding font missing: $", font_variables[[role]],
+            " must start with \"", website_fonts[[role]], "\""
+          )
         )
       }
     }
