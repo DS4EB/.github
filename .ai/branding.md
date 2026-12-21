@@ -1,6 +1,6 @@
 # DS4EB visual identity
 
-This document records the DS4EB visual system adopted for the 2027 school. It governs new or deliberately modified visual material; it is not authorization to redesign existing output. The look keeps the school's logo and its teal, sea-green and brass family, shifted slightly cooler, and takes its character from IBM Plex type, a faint plot-grid motif and a hexagonal logo frame.
+This document records the DS4EB visual system adopted for the 2027 school. It governs new or deliberately modified visual material; it is not authorization to redesign existing output. The look builds on the school's logo and its petrol, sea-green and brass colours, with IBM Plex type, a faint plot-grid motif and a hexagonal logo frame.
 
 ## Transition status
 
@@ -8,7 +8,8 @@ The 2027 identity was chosen on 2026-12-18, approved on 2026-12-21, and is being
 
 - the lecture template JSON (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`) and every lesson theme generated from it, together with the lecture-template brand check in `R/test_agent_instructions.R`;
 - the PPTX template;
-- the brand summary written into lesson adapters by `R/sync_agent_instructions.R`.
+- the brand summary written into lesson adapters by `R/sync_agent_instructions.R`;
+- the shields.io badges in this repository's `README.md` and `profile/README.md` (`155560`, `509A8E`, `C2A337`), which belong to the organisation-profile documentation.
 
 While a repository is not yet migrated, keep its existing tokens internally consistent and do not migrate it piecemeal. Migrate a repository only as part of the coordinated brand change or on an explicit request. The previous tokens are listed under [previous tokens](#previous-tokens-ssoqe-until-2026) for reference.
 
@@ -62,8 +63,8 @@ These are the 2027 fonts. The lecture template, the PPTX template and the lesson
 
 ## Logo and wordmark
 
-- The logo image is unchanged: `SSOQE_logo3`, kept from the school's former name (SSoQE). Preserve its aspect ratio, transparency, internal padding and original colors. Do not stretch, recolor, trace, redraw or substitute it.
-- **Hex frame:** the primary presentation of the logo is the unchanged image set inside a pointy-top hexagon (width to height 0.866) filled with the near-black logo tile `#0A1316`. The frame is a clip of the image, not a redrawn mark. Use it for title slides, the website, favicons and avatars. The unframed image remains valid where a frame does not fit.
+- The logo image is `SSOQE_logo3`, kept from the school's former name (SSoQE). Preserve its aspect ratio, transparency, internal padding and original colors. Do not stretch, recolor, trace, redraw or substitute it.
+- **Hex frame:** the primary presentation of the logo is the original image set inside a pointy-top hexagon (width to height 0.866) filled with the near-black logo tile `#0A1316`. The frame is a clip of the image, not a redrawn mark. Use it for title slides, the website, favicons and avatars. The unframed image remains valid where a frame does not fit.
 - **Wordmark:** `{DS4EB}` in capitals, set in the heading font; the braces and the `4` in brass, the letters in petrol on light backgrounds or paper on petrol. The full name "Data Science for Ecology and Biodiversity" may follow in the body font.
 - **Lockups:** hex mark followed by the wordmark (default), optionally with the full name below the wordmark; stacked hex, wordmark and full name for square formats.
 - Brass on paper is below 3:1; on light backgrounds the wordmark accent relies on the logotype exception, so never repeat the brass-on-paper pairing for ordinary text.
@@ -71,7 +72,7 @@ These are the 2027 fonts. The lecture template, the PPTX template and the lesson
 
 ### Logo assets
 
-The exported assets live in the website repository's `photos/` folder, next to the unchanged `SSOQE_logo3.png`, and are published with the site under `photos/`. Use them instead of making new crops or frames. `SSOQE_logo3.png` stays in place because existing READMEs and the old-address redirect site link to it.
+The exported assets live in the website repository's `photos/` folder, next to the original `SSOQE_logo3.png`, and are published with the site under `photos/`. Use them instead of making new crops or frames. `SSOQE_logo3.png` stays in place because existing READMEs and the old-address redirect site link to it.
 
 | File | Size (px) | Use |
 | --- | ---: | --- |
@@ -85,8 +86,8 @@ The exported assets live in the website repository's `photos/` folder, next to t
 | `ds4eb_hex_sticker.png` | 1039 × 1200 | Hex sticker: sea-green rim, `{DS4EB}` in paper; 50.8 mm tall at 600 dpi |
 
 - All files are PNG with a transparent background outside the hex. The hex marks and favicons sit on square canvases, with the hex as tall as the canvas and centred.
-- Geometry: pointy-top hex, width to height 0.866, filled `#0A1316`; the unchanged logo at 96% of the hex width, centred. Lockups: mark width 1.9 times the wordmark size, gap 0.45 times, braces in weight 400. Sticker: inner hex inset 4.2% from the sea-green rim, logo at 68% of the sticker width with a 5% top margin, wordmark at 13% of the sticker width.
-- The assets were exported once from the full-resolution `SSOQE_logo3.png` with the geometry above. Re-export from the original if a size is missing; never scale up a smaller export.
+- Geometry: pointy-top hex, width to height 0.866, filled `#0A1316`; the logo at 96% of the hex width, centred. Lockups: mark width 1.9 times the wordmark size, gap 0.45 times, braces in weight 400. Sticker: inner hex inset 4.2% from the sea-green rim, logo at 68% of the sticker width with a 5% top margin, wordmark at 13% of the sticker width.
+- The assets are exported from the full-resolution `SSOQE_logo3.png` with the geometry above. Re-export from the original if a size is missing; never scale up a smaller export.
 
 ## Implementations and ownership
 
