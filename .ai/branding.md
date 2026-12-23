@@ -136,4 +136,6 @@ A lesson that adopts the 2027 lecture template replaces these names in its own s
 | `.text-highlight-*` (filled blocks) | `.hl`, `.hl-method`, `.hl-result` (underlines) |
 | `.title` with `.r-fit-text` on section slides | a plain `# Section` heading; the lesson title slide uses `.lesson-title` |
 | `.text-color-white`, `.text-color-black` | `.text-color-paper`, `.text-color-ink` |
+| `.bg-<previous name>`, `.text-color-<previous name>` (such as `.bg-midnightGreen`, `.text-color-midnightGreen`) | the same class with the 2027 name (`.bg-petrol`, `.text-color-petrol`); sea green and brass get only `.bg-seaGreen` and `.bg-brass`, so `.text-color-persianGreen` and `.text-color-satinSheenGold` have no counterpart |
+| `.text-background-*`, `.text-color-accent` | none: removed |
 | `SSOQE_logo3.png` on the title slide | `ds4eb_hex_512.png` (title slide), `ds4eb_hex_180.png` (footer) |
