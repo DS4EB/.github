@@ -54,6 +54,7 @@ These are the 2027 fonts. The lesson themes, the PPTX template and the lesson ad
 - Code: **IBM Plex Mono**, followed by suitable system monospace fallbacks. Turn code ligatures off (`font-variant-ligatures: none`) so that operators such as `|>` and `<-` appear as typed. Code is highlighted with the brand colours only (the generated Pandoc theme `ds4eb-light.theme`, from the `syntax` entry of the template's `colors.json`): petrol bold keywords and petrol numbers, link-teal functions, crimson strings, muted italic comments and ink for the rest, each at least 4.5:1 on the code background. The slides, the exercises and the website all use this theme as their `highlight-style`; the website keeps an unchanged copy of the file, and the brand check fails if the copies differ.
 - Keep heading letter spacing near `-0.01em` and headings in sentence or title case, not uppercase.
 - Do not add another web-font dependency for convenience. Retain fallbacks so content remains usable when remote fonts are unavailable.
+- The lecture template downloads IBM Plex from Google Fonts while rendering: the slides and exercises link it through `Presentation/fonts-include.html` (generated from `fonts.json`, with the italic of IBM Plex Mono for code comments), and `R/set_r_theme.R` loads it for figures with `sysfonts::font_add_google()`. Offline, all three fall back to system fonts. This is a recorded exception in the header of the template's `R/generate_theme.R`.
 
 ## Motif and emphasis
 
@@ -138,4 +139,5 @@ A lesson that adopts the 2027 lecture template replaces these names in its own s
 | `.text-color-white`, `.text-color-black` | `.text-color-paper`, `.text-color-ink` |
 | `.bg-<previous name>`, `.text-color-<previous name>` (such as `.bg-midnightGreen`, `.text-color-midnightGreen`) | the same class with the 2027 name (`.bg-petrol`, `.text-color-petrol`); sea green and brass get only `.bg-seaGreen` and `.bg-brass`, so `.text-color-persianGreen` and `.text-color-satinSheenGold` have no counterpart |
 | `.text-background-*`, `.text-color-accent` | none: removed |
+| `.text-midnight-green`, `.text-persian-green`, `.text-cambridge-blue`, `.text-satin-sheen-gold` and the matching `.bg-*` classes (exercises only) | none: removed |
 | `SSOQE_logo3.png` on the title slide | `ds4eb_hex_512.png` (title slide), `ds4eb_hex_180.png` (footer) |
