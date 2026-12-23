@@ -129,6 +129,10 @@ A lesson that adopts the 2027 lecture template replaces these names in its own s
 | `theme_ssoqe()` | `theme_ds4eb()` |
 | `scale_colour_ssoqe()`, `scale_fill_ssoqe()` | `scale_colour_ds4eb()`, `scale_fill_ds4eb()` (categorical), `scale_colour_ds4eb_continuous()`, `scale_fill_ds4eb_continuous()` (sequential) |
 | `ssoqe_discrete_colors(n)` | `ds4eb_palette_categorical` (four colours; `scale_colour_ds4eb()` stops with an error for more than four groups) or `ds4eb_palette_sequential` |
+| `ssoqe_primary_sequence` | `ds4eb_palette_sequential` |
+| `ssoqe_diverging` | none: the 2027 identity defines no diverging palette |
+| `ssoqe_text_color`, `ssoqe_background_color`, `ssoqe_accent_color` | `ds4eb_cols['ink']`, `ds4eb_cols['paper']`, `ds4eb_cols['brass']` |
+| `ssoqe_base_font`, `ssoqe_heading_font`, `ssoqe_mono_font` | `ds4eb_font_body`, `ds4eb_font_heading`, `ds4eb_font_mono` |
 | `.text-highlight-*` (filled blocks) | `.hl`, `.hl-method`, `.hl-result` (underlines) |
 | `.title` with `.r-fit-text` on section slides | a plain `# Section` heading; the lesson title slide uses `.lesson-title` |
 | `.text-color-white`, `.text-color-black` | `.text-color-paper`, `.text-color-ink` |
