@@ -2,8 +2,10 @@
 #' @description
 #' Checks that the required reference files exist; their encoding; local links
 #' and wrapping in Markdown; parsing and line length in R files, including
-#' every file in `R/functions/`; the previous brand tokens in the lecture
-#' template; and the 2027 tokens, fonts and logo assets of the website.
+#' every file in `R/functions/`; the 2027 tokens and fonts in the lecture
+#' template; the 2027 tokens, fonts and logo assets of the website; and that
+#' neither still uses a previous (SSoQE) token; and that the slides, the
+#' exercises and the website share one code-highlighting theme.
 #' Optionally checks that no private repository name appears in the reference
 #' files, which needs the GitHub CLI.
 #' @param canonical_root
@@ -77,9 +79,9 @@ test_agent_instructions <- function(
     failures <- check_r_line_length(path, failures)
   }
 
-  # The lecture template keeps the previous (SSoQE) tokens until it is
-  #   migrated in the coordinated 2027 brand change; see .ai/branding.md.
-  expected_colors <- c(
+  # Previous (SSoQE) tokens: neither the lecture template nor the website
+  #   may still use them; see .ai/branding.md.
+  previous_colors <- c(
     white = "#F2F4F2",
     black = "#1F2937",
     midnightGreen = "#155560",
@@ -87,14 +89,15 @@ test_agent_instructions <- function(
     cambridgeBlue = "#A1C3B3",
     satinSheenGold = "#C2A337"
   )
-  expected_fonts <- c(
+  previous_fonts <- c(
     body = "Plus Jakarta Sans",
     heading = "Space Grotesk",
     monospace = "JetBrains Mono"
   )
 
-  # The website carries the 2027 tokens and the exported logo assets.
-  website_colors <- c(
+  # The lecture template and the website carry the 2027 tokens, under the
+  #   same names; the website also carries the exported logo assets.
+  brand_colors <- c(
     paper = "#F6F9F8",
     surface = "#FFFFFF",
     ink = "#182729",
@@ -109,7 +112,7 @@ test_agent_instructions <- function(
     codeBackground = "#EAF4F1",
     logoTile = "#0A1316"
   )
-  website_fonts <- c(
+  brand_fonts <- c(
     body = "IBM Plex Sans",
     heading = "IBM Plex Sans Condensed",
     monospace = "IBM Plex Mono"
@@ -134,11 +137,11 @@ test_agent_instructions <- function(
     font_text <- read_text(
       file.path(template_root, "Presentation", "fonts.json")
     )
-    for (name in names(expected_colors)) {
+    for (name in names(brand_colors)) {
       if (!contains_json_value(
         color_text,
         name,
-        expected_colors[[name]]
+        brand_colors[[name]]
       )) {
         failures <- add_failure(
           failures,
@@ -146,15 +149,24 @@ test_agent_instructions <- function(
         )
       }
     }
-    for (name in names(expected_fonts)) {
+    for (name in names(brand_fonts)) {
       if (!contains_json_value(
         font_text,
         name,
-        expected_fonts[[name]]
+        brand_fonts[[name]]
       )) {
         failures <- add_failure(
           failures,
           paste("Lecture font drift:", name)
+        )
+      }
+    }
+    template_upper <- toupper(paste(color_text, font_text, sep = "\n"))
+    for (value in c(previous_colors, previous_fonts)) {
+      if (grepl(toupper(value), template_upper, fixed = TRUE)) {
+        failures <- add_failure(
+          failures,
+          paste("Lecture template still uses a previous token:", value)
         )
       }
     }
@@ -170,10 +182,10 @@ test_agent_instructions <- function(
     #   a line of their own, not commented out, and ending at the value; each
     #   font must lead its Bootstrap font variable, so that the body font is
     #   not satisfied by a heading fallback or #FFFFFF by any white.
-    for (name in names(website_colors)) {
+    for (name in names(brand_colors)) {
       variable <- tolower(gsub("([a-z])([A-Z])", "\\1-\\2", name))
       pattern <- paste0(
-        "(?m)^[ \\t]*\\$", variable, "\\s*:\\s*", website_colors[[name]],
+        "(?m)^[ \\t]*\\$", variable, "\\s*:\\s*", brand_colors[[name]],
         "\\s*[;!]"
       )
       if (!grepl(pattern, scss, ignore.case = TRUE, perl = TRUE)) {
@@ -181,7 +193,7 @@ test_agent_instructions <- function(
           failures,
           paste0(
             "Website branding token missing: $", variable, ": ",
-            website_colors[[name]]
+            brand_colors[[name]]
           )
         )
       }
@@ -191,9 +203,9 @@ test_agent_instructions <- function(
       heading = "headings-font-family",
       monospace = "font-family-monospace"
     )
-    for (role in names(website_fonts)) {
+    for (role in names(brand_fonts)) {
       pattern <- paste0(
-        "\\$", font_variables[[role]], "\\s*:\\s*\"", website_fonts[[role]],
+        "\\$", font_variables[[role]], "\\s*:\\s*\"", brand_fonts[[role]],
         "\""
       )
       if (!grepl(pattern, scss, perl = TRUE)) {
@@ -201,12 +213,12 @@ test_agent_instructions <- function(
           failures,
           paste0(
             "Website branding font missing: $", font_variables[[role]],
-            " must start with \"", website_fonts[[role]], "\""
+            " must start with \"", brand_fonts[[role]], "\""
           )
         )
       }
     }
-    for (value in c(expected_colors, expected_fonts)) {
+    for (value in c(previous_colors, previous_fonts)) {
       if (grepl(toupper(value), scss_upper, fixed = TRUE)) {
         failures <- add_failure(
           failures,
@@ -225,6 +237,57 @@ test_agent_instructions <- function(
     }
   } else {
     warning("Website checkout not present; skipped SCSS brand check")
+  }
+
+  # Code highlighting: the lecture template generates ds4eb-light.theme;
+  #   the website keeps an unchanged copy, and the slides, the exercises
+  #   and the website all use it as their highlight-style.
+  if (!is.na(template_root) && !is.na(website_style)) {
+    website_root <- dirname(website_style)
+    code_themes <- c(
+      template = file.path(template_root, "Presentation", "ds4eb-light.theme"),
+      website = file.path(website_root, "ds4eb-light.theme")
+    )
+    for (source in names(code_themes)) {
+      if (!file.exists(code_themes[[source]])) {
+        failures <- add_failure(
+          failures,
+          paste("Code highlighting theme missing:", code_themes[[source]])
+        )
+      }
+    }
+    if (all(file.exists(code_themes))) {
+      theme_text <- gsub("\r\n", "\n", vapply(code_themes, read_text, ""))
+      if (!identical(theme_text[["template"]], theme_text[["website"]])) {
+        failures <- add_failure(
+          failures,
+          paste(
+            "Website ds4eb-light.theme differs from the lecture template;",
+            "copy it from the template's Presentation folder"
+          )
+        )
+      }
+    }
+    quarto_configs <- c(
+      file.path(template_root, "Presentation", "_quarto.yml"),
+      file.path(template_root, "R", "Exercises", "_quarto.yml"),
+      file.path(website_root, "_quarto.yml")
+    )
+    for (config in quarto_configs) {
+      if (
+        file.exists(config) &&
+          !grepl(
+            "highlight-style:\\s*\\S*ds4eb-light\\.theme",
+            read_text(config),
+            perl = TRUE
+          )
+      ) {
+        failures <- add_failure(
+          failures,
+          paste("Quarto config does not use ds4eb-light.theme:", config)
+        )
+      }
+    }
   }
 
   if (check_private_names) {
