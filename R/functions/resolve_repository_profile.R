@@ -1,4 +1,4 @@
-#' @title Find the profile of a repository
+#' @title Resolve the profile of a repository
 #' @description
 #' Derives the instruction profile of a repository from its files.
 #' @param root
@@ -6,7 +6,7 @@
 #' @return
 #' `"quarto-website"`, `"template-lecture"`, `"mixed-legacy-r"` or
 #' `"content-binary"`.
-get_repository_profile <- function(root) {
+resolve_repository_profile <- function(root) {
   quarto_config <- file.path(root, "_quarto.yml")
   if (file.exists(quarto_config)) {
     config <- readLines(quarto_config, warn = FALSE)

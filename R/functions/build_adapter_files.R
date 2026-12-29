@@ -1,15 +1,15 @@
-#' @title Get the adapter files of a repository
+#' @title Build the adapter files of a repository
 #' @description
 #' Builds the text of every adapter file, one for each supported AI tool.
-#' @inheritParams get_adapter_markdown
+#' @inheritParams build_adapter_markdown
 #' @return
 #' A list of character strings, named by the path inside the repository.
-get_adapter_files <- function(
+build_adapter_files <- function(
   repository_profile,
   canonical_revision,
   canonical_repository
 ) {
-  markdown <- get_adapter_markdown(
+  markdown <- build_adapter_markdown(
     repository_profile = repository_profile,
     canonical_revision = canonical_revision,
     canonical_repository = canonical_repository

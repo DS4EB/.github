@@ -56,11 +56,11 @@ sync_agent_instructions <- function(
     }
 
     repository_profile <- if (identical(profile, "auto")) {
-      get_repository_profile(root)
+      resolve_repository_profile(root)
     } else {
       profile
     }
-    files <- get_adapter_files(
+    files <- build_adapter_files(
       repository_profile = repository_profile,
       canonical_revision = canonical_revision,
       canonical_repository = canonical_repository

@@ -14,7 +14,7 @@ While a repository is not yet migrated, keep its existing tokens internally cons
 
 ## Color tokens
 
-These are the 2027 tokens. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 tokens. The lesson themes and the adapters already in lesson repositories do not use them yet; see [transition status](#transition-status).
 
 | Token | Value | Default role |
 | --- | ---: | --- |
@@ -46,7 +46,7 @@ Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, p
 
 ## Typography
 
-These are the 2027 fonts. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 fonts. The lesson themes and the adapters already in lesson repositories do not use them yet; see [transition status](#transition-status).
 
 - Headings: **IBM Plex Sans Condensed**, weight 700, then IBM Plex Sans and system sans-serif fallbacks.
 - Body: **IBM Plex Sans**, weight 400 (bold 700), followed by suitable system sans-serif fallbacks.

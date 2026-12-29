@@ -161,7 +161,7 @@ test_agent_instructions <- function(
 
   # The adapter text repeats the main colours and all fonts; surface, tip,
   #   code background and logo tile are only in .ai/branding.md.
-  adapter_text <- get_adapter_markdown(
+  adapter_text <- build_adapter_markdown(
     repository_profile = "template-lecture",
     canonical_revision = strrep("0", 40L),
     canonical_repository = "https://github.com/DS4EB/.github"
@@ -170,7 +170,12 @@ test_agent_instructions <- function(
     "paper", "ink", "muted", "petrol", "seaGreen", "brass", "mint", "link",
     "crimson"
   )]
-  for (value in c(adapter_colors, brand_fonts)) {
+  # With its role, because "IBM Plex Sans" is also part of the heading font
+  adapter_fonts <- paste0(
+    brand_fonts[c("heading", "body", "monospace")],
+    c(" (headings)", " (body)", " (code)")
+  )
+  for (value in c(adapter_colors, adapter_fonts)) {
     if (!grepl(value, adapter_text, fixed = TRUE)) {
       failures <- add_failure(
         failures,

@@ -1,9 +1,9 @@
-#' @title Write the instruction adapter of a repository
+#' @title Build the instruction adapter text of a repository
 #' @description
 #' Builds the Markdown text that points a repository to the shared
 #' instructions at one fixed revision and repeats the most important rules.
 #' @param repository_profile
-#' Profile as returned by [get_repository_profile()].
+#' Profile as returned by [resolve_repository_profile()].
 #' @param canonical_revision
 #' Full commit SHA of the shared instructions.
 #' @param canonical_repository
@@ -15,7 +15,7 @@
 #' @details
 #' The brand colours and fonts repeat `.ai/branding.md`.
 #' [test_agent_instructions()] checks that they agree.
-get_adapter_markdown <- function(
+build_adapter_markdown <- function(
   repository_profile,
   canonical_revision,
   canonical_repository,
@@ -27,7 +27,7 @@ get_adapter_markdown <- function(
     "/blob/",
     revision
   )
-  profile_guidance <- get_profile_guidance(repository_profile)
+  profile_guidance <- select_profile_guidance(repository_profile)
 
   lines <- c(
     paste0("<!-- ", managed_marker, "; DO NOT EDIT BY HAND -->"),

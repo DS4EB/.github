@@ -1,9 +1,9 @@
-#' @title Get the rule that belongs to a repository profile
+#' @title Select the rule that belongs to a repository profile
 #' @param repository_profile
-#' Profile as returned by [get_repository_profile()].
+#' Profile as returned by [resolve_repository_profile()].
 #' @return
 #' A Markdown list item. Stops when the profile is unknown.
-get_profile_guidance <- function(repository_profile) {
+select_profile_guidance <- function(repository_profile) {
   switch(
     repository_profile,
     "quarto-website" = bullet(
