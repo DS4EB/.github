@@ -4,10 +4,9 @@ This document records the DS4EB visual system adopted for the 2027 school. It go
 
 ## Transition status
 
-The 2027 identity was chosen on 2026-12-18, approved on 2026-12-21, and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Also migrated: the lecture template (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`, its generated theme and R figure theme, and its title slide), checked against the 2027 tokens by `R/test_agent_instructions.R`. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
+The 2027 identity was chosen on 2026-12-18, approved on 2026-12-21, and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Also migrated: the lecture template (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`, its generated theme and R figure theme, and its title slide) and its PowerPoint deck (`Presentation/presentation.pptx`), checked against the 2027 tokens by `R/test_agent_instructions.R`. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
 
 - every lesson theme generated from the previous lecture template, and the lesson sources that use the previous names (see [old-to-new names](#old-to-new-names));
-- the PPTX template;
 - the brand summary written into lesson adapters by `R/sync_agent_instructions.R`;
 - the shields.io badges in this repository's `README.md` and `profile/README.md` (`155560`, `509A8E`, `C2A337`), which belong to the organisation-profile documentation.
 
@@ -15,7 +14,7 @@ While a repository is not yet migrated, keep its existing tokens internally cons
 
 ## Color tokens
 
-These are the 2027 tokens. The lesson themes, the PPTX template and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 tokens. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
 
 | Token | Value | Default role |
 | --- | ---: | --- |
@@ -47,7 +46,7 @@ Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, p
 
 ## Typography
 
-These are the 2027 fonts. The lesson themes, the PPTX template and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 fonts. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
 
 - Headings: **IBM Plex Sans Condensed**, weight 700, then IBM Plex Sans and system sans-serif fallbacks.
 - Body: **IBM Plex Sans**, weight 400 (bold 700), followed by suitable system sans-serif fallbacks.
@@ -95,9 +94,17 @@ The exported assets live in the website repository's `photos/` folder, next to t
 - For template-derived lectures, edit `Presentation/colors.json`, `Presentation/fonts.json`, or `Presentation/custom_theme.json`, then run `R/generate_theme.R` (its functions live one per file in `R/Functions/Theme/`). The generated SCSS, font include, exercise theme, and R plotting theme remain tracked products, not editable sources.
 - The lecture slides "speak R": slide titles read as R comments (`# Heading -----`, in IBM Plex Mono), and section slides show a larger R-comment heading on paper over the brass rule of the title slide; the lesson title slide is petrol with the plot grid, the lesson as an R call (`> lesson("species_distribution_modelling")`), the title in IBM Plex Sans Condensed over a brass rule and a large hex mark (`# Lesson {.lesson-title data-state="ds4eb-title"}` with the divs `.lesson-call`, `.lesson-meta` and `.lesson-hex`); every other slide carries a footer of the small hex and the `{DS4EB}` wordmark. Exercise slides (`.exercise`) show a brass "EXERCISE" label in words. Figures use `theme_ds4eb()`, whose plot and legend backgrounds are opaque paper so the slide grid never shows behind axis text. The `#` and `-----` marks of the R-comment headings and the list markers are muted, because they are text. The generated `R/set_r_theme.R` is a recorded exception to one function per file: lessons source it as one script, and it defines `theme_ds4eb()` and the four `scale_*_ds4eb*()` functions together.
 - For the public website, `styles.scss` is the format-specific implementation of the shared tokens. Lecture layout rules do not automatically apply to it. The website layout is a petrol left rail (Quarto's docked sidebar) with the plot grid, the hex mark, the `{DS4EB}` wordmark and the pages as R calls such as `programme()` (every page with a `>` prompt, such as `> programme()` or `> run(2026)`; groups labelled as R comments such as `# about 2027`, with their pages indented under a guide line; the group labels are not toggles, see `_rail_labels.html`); on short windows the rail tightens so the whole menu fits, on small screens it folds into a petrol top bar, and pages outside the menu keep the rail through `sidebar: rail` in their front matter. There is no hero: page titles and section headings read as R comments (`# Welcome -----`, in IBM Plex Mono), the home page gives the key facts as one sentence, the programme is drawn as calendar blocks from its Markdown table (`About/_programme_calendar.html`), the team page shows photos in hexagons, callouts take the role colours (note petrol on mint, tip sea green on the tip background, important brass, warning crimson) and show their type in words before a custom title ("Note: …"), and the footer is a mono colophon. Key words are marked with the Pandoc spans `[words]{.hl}` (concepts), `[words]{.hl-method}` (methods and tools) and `[words]{.hl-result}` (results).
-- The PPTX template does not exist yet (see [transition status](#transition-status)). When it is made, its slide master is to carry the same tokens, fonts (with fallbacks), plot-grid background and hex logo, and its layouts are to keep PowerPoint's standard names (Title Slide, Title and Content, Section Header, Two Content, Title Only, Blank).
+- The lecture template also holds a PowerPoint deck, `Presentation/presentation.pptx`, for lessons whose teachers prefer PowerPoint; `lesson.yml` selects the slides (`slides: quarto` or `slides: pptx`). Teachers edit the slides by hand, while `R/generate_theme.R` keeps the colours and fonts of the deck's theme, "DS4EB 2027", in step with `colors.json` and `fonts.json`. Edit those files, not the theme in PowerPoint. The details are under [PowerPoint deck](#powerpoint-deck).
 - A repository may document an intentional deviation in `.ai/repository.md`. Undocumented drift is an error.
 - A global brand change must update this registry, every affected editable implementation, generated files, the brand checks in `R/test_agent_instructions.R`, and rendered visual checks in one coordinated change.
+
+### PowerPoint deck
+
+- **Theme colours:** dark 1 ink, light 1 paper, dark 2 muted, light 2 mint; accents 1 to 4 the categorical data palette in order, so that PowerPoint charts match `theme_ds4eb()`; accent 5 crimson, accent 6 link; hyperlink link, followed hyperlink muted.
+- **Theme fonts:** IBM Plex Sans Condensed (headings, used for the lesson title) and IBM Plex Sans (body). IBM Plex Mono, in slide titles and code, is set by name, because a theme holds only two fonts.
+- **Layouts:** Title Slide, Title and Content, Section Header, Two Content, Title Only and Blank. Keep these standard names, and only a title and a subtitle placeholder on Title Slide: PowerPoint uses them to match the slides of an existing deck.
+- **Differences from the Quarto slides:** slide titles carry the muted `#` but not the closing `-----`.
+- **Applying the design to an existing deck:** in PowerPoint, Design > Themes > Browse for Themes, then choose the template's `presentation.pptx`. Check every slide afterwards, because colours and fonts set by hand do not change. Do this only when a migration is requested.
 
 ## Previous tokens (SSoQE, until 2026)
 
