@@ -3,7 +3,8 @@
 #' Checks that the required reference files exist; their encoding; local links
 #' and wrapping in Markdown; parsing and line length in R files, including
 #' every file in `R/functions/`; the 2027 tokens and fonts in the lecture
-#' template; the 2027 tokens, fonts and logo assets of the website; and that
+#' template; the theme colours, theme fonts and layout names of its PowerPoint
+#' deck; the 2027 tokens, fonts and logo assets of the website; and that
 #' neither still uses a previous (SSoQE) token; and that the slides, the
 #' exercises and the website share one code-highlighting theme.
 #' Optionally checks that no private repository name appears in the reference
@@ -117,6 +118,34 @@ test_agent_instructions <- function(
     heading = "IBM Plex Sans Condensed",
     monospace = "IBM Plex Mono"
   )
+  # Theme slots of the PowerPoint deck. Accents 1 to 4 are the categorical
+  #   data palette, whose third colour (olive) has no token of its own.
+  pptx_colors <- c(
+    dk1 = brand_colors[["ink"]],
+    lt1 = brand_colors[["paper"]],
+    dk2 = brand_colors[["muted"]],
+    lt2 = brand_colors[["mint"]],
+    accent1 = brand_colors[["petrol"]],
+    accent2 = brand_colors[["seaGreen"]],
+    accent3 = "#8DB36F",
+    accent4 = brand_colors[["brass"]],
+    accent5 = brand_colors[["crimson"]],
+    accent6 = brand_colors[["link"]],
+    hlink = brand_colors[["link"]],
+    folHlink = brand_colors[["muted"]]
+  )
+  pptx_fonts <- c(
+    major = brand_fonts[["heading"]],
+    minor = brand_fonts[["body"]]
+  )
+  pptx_layouts <- c(
+    "Title Slide",
+    "Title and Content",
+    "Section Header",
+    "Two Content",
+    "Title Only",
+    "Blank"
+  )
   website_logo_assets <- c(
     "SSOQE_logo3.png",
     "ds4eb_hex_1024.png",
@@ -169,6 +198,47 @@ test_agent_instructions <- function(
           paste("Lecture template still uses a previous token:", value)
         )
       }
+    }
+
+    # The PowerPoint deck carries the same tokens in its theme, and the
+    #   standard layout names, by which PowerPoint matches slides when the
+    #   design is applied to an existing deck.
+    path_deck <- file.path(template_root, "Presentation", "presentation.pptx")
+    if (file.exists(path_deck)) {
+      deck_brand <- load_pptx_brand(path_deck)
+      for (slot in names(pptx_colors)) {
+        if (!identical(
+          unname(deck_brand$colors[slot]),
+          pptx_colors[[slot]]
+        )) {
+          failures <- add_failure(
+            failures,
+            paste("PowerPoint theme color drift:", slot)
+          )
+        }
+      }
+      for (role in names(pptx_fonts)) {
+        if (!identical(
+          unname(deck_brand$fonts[role]),
+          pptx_fonts[[role]]
+        )) {
+          failures <- add_failure(
+            failures,
+            paste("PowerPoint theme font drift:", role)
+          )
+        }
+      }
+      for (layout in setdiff(pptx_layouts, deck_brand$layouts)) {
+        failures <- add_failure(
+          failures,
+          paste("PowerPoint layout missing:", layout)
+        )
+      }
+    } else {
+      failures <- add_failure(
+        failures,
+        paste("PowerPoint deck of the lecture template missing:", path_deck)
+      )
     }
   } else {
     warning("Lecture template not present; skipped JSON brand check")
