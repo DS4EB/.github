@@ -7,14 +7,14 @@ This document records the DS4EB visual system adopted for the 2027 school. It go
 The 2027 identity was chosen on 2026-12-18, approved on 2026-12-21, and is being rolled out as one coordinated change. Already migrated: the [logo assets](#logo-assets) and the public website (`styles.scss`, site image, favicon and the left rail); the website brand checks in `R/test_agent_instructions.R` expect the 2027 tokens. Also migrated: the lecture template (`Presentation/colors.json`, `fonts.json`, `custom_theme.json`, its generated theme and R figure theme, and its title slide) and its PowerPoint deck (`Presentation/presentation.pptx`), checked against the 2027 tokens by `R/test_agent_instructions.R`. Still carrying the previous (SSoQE) tokens until their part of the change is merged:
 
 - every lesson theme generated from the previous lecture template, and the lesson sources that use the previous names (see [old-to-new names](#old-to-new-names));
-- the brand summary written into lesson adapters by `R/sync_agent_instructions.R`;
+- the adapters in lesson repositories, until they are written again with `R/sync_agent_instructions.R`, whose brand summary already names the 2027 tokens;
 - the shields.io badges in this repository's `README.md` and `profile/README.md` (`155560`, `509A8E`, `C2A337`), which belong to the organisation-profile documentation.
 
 While a repository is not yet migrated, keep its existing tokens internally consistent and do not migrate it piecemeal. Migrate a repository only as part of the coordinated brand change or on an explicit request. The previous tokens are listed under [previous tokens](#previous-tokens-ssoqe-until-2026) for reference.
 
 ## Color tokens
 
-These are the 2027 tokens. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 tokens. The lesson themes and the adapters already in lesson repositories do not use them yet; see [transition status](#transition-status).
 
 | Token | Value | Default role |
 | --- | ---: | --- |
@@ -46,7 +46,7 @@ Reference contrast ratios (WCAG 2): ink on paper 14.6:1, muted on paper 5.4:1, p
 
 ## Typography
 
-These are the 2027 fonts. The lesson themes and the lesson adapters do not use them yet; see [transition status](#transition-status).
+These are the 2027 fonts. The lesson themes and the adapters already in lesson repositories do not use them yet; see [transition status](#transition-status).
 
 - Headings: **IBM Plex Sans Condensed**, weight 700, then IBM Plex Sans and system sans-serif fallbacks.
 - Body: **IBM Plex Sans**, weight 400 (bold 700), followed by suitable system sans-serif fallbacks.

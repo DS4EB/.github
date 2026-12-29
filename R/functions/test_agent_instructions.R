@@ -6,7 +6,8 @@
 #' template; the theme colours, theme fonts and layout names of its PowerPoint
 #' deck; the 2027 tokens, fonts and logo assets of the website; and that
 #' neither still uses a previous (SSoQE) token; and that the slides, the
-#' exercises and the website share one code-highlighting theme.
+#' exercises and the website share one code-highlighting theme; and that the
+#' adapter written into other repositories names the 2027 colours and fonts.
 #' Optionally checks that no private repository name appears in the reference
 #' files, which needs the GitHub CLI.
 #' @param canonical_root
@@ -157,6 +158,39 @@ test_agent_instructions <- function(
     "ds4eb_lockup_dark.png",
     "ds4eb_hex_sticker.png"
   )
+
+  # The adapter text repeats the main colours and all fonts; surface, tip,
+  #   code background and logo tile are only in .ai/branding.md.
+  adapter_text <- build_adapter_markdown(
+    repository_profile = "template-lecture",
+    canonical_revision = strrep("0", 40L),
+    canonical_repository = "https://github.com/DS4EB/.github"
+  )
+  adapter_colors <- brand_colors[c(
+    "paper", "ink", "muted", "petrol", "seaGreen", "brass", "mint", "link",
+    "crimson"
+  )]
+  # With its role, because "IBM Plex Sans" is also part of the heading font
+  adapter_fonts <- paste0(
+    brand_fonts[c("heading", "body", "monospace")],
+    c(" (headings)", " (body)", " (code)")
+  )
+  for (value in c(adapter_colors, adapter_fonts)) {
+    if (!grepl(value, adapter_text, fixed = TRUE)) {
+      failures <- add_failure(
+        failures,
+        paste("Adapter text lacks the brand token:", value)
+      )
+    }
+  }
+  for (value in c(previous_colors, previous_fonts)) {
+    if (grepl(value, adapter_text, fixed = TRUE)) {
+      failures <- add_failure(
+        failures,
+        paste("Adapter text still names a previous token:", value)
+      )
+    }
+  }
 
   template_root <- find_lecture_template(workspace_root)
   if (!is.na(template_root)) {
